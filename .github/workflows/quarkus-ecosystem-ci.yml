@@ -16,6 +16,11 @@ on:
         description: "The branch of the Ecosystem CI repository to use. By default, it's set to 'main'."
         type: string
         default: "main"
+      ref:
+        required: false
+        description: "The branch, tag or SHA of the current repository to build, e.g. a maintenance branch such as '1.x'. By default, the ref that triggered the workflow is used."
+        type: string
+        default: ""
       java_version:
         required: false
         description: "Java version to use for the build, e.g. 17 or 21. By default, Java 21 will be used."
@@ -70,6 +75,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           path: current-repo
+          ref: ${{ inputs.ref }}
 
       - name: Checkout quarkiverse/.github repo
         uses: actions/checkout@v7
